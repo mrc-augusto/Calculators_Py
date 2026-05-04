@@ -1,5 +1,6 @@
 from typing import Dict, List
 from pytest import raises
+from src.errors.http_unprocessable_entity import HttpUnprocessableEntityError
 from .calculator_3 import Calculator3
 
 
@@ -25,7 +26,7 @@ def test_calculate_with_variance_error():
     mock_request = MockRequest({"numbers": [1, 2, 3, 4, 5]})
     calculator_3 = Calculator3(MockDriverHandlerError())
 
-    with raises(Exception) as excinfo:
+    with raises(HttpUnprocessableEntityError) as excinfo:
         calculator_3.calculate(mock_request)
 
     assert str(excinfo.value) == "Falha no processo: Variância menor que multiplicação"
